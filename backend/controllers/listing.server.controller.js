@@ -9,13 +9,11 @@ exports.create = async (req, res) => {
       return res.status(400).json({ message: 'title, description, user, and category are required' });
     }
 
-    // Validate user exists
     const userDoc = await User.findById(user);
     if (!userDoc) {
       return res.status(400).json({ message: 'Invalid user id' });
     }
 
-    // Validate category exists
     const categoryDoc = await Category.findById(category);
     if (!categoryDoc) {
       return res.status(400).json({ message: 'Invalid category id' });
@@ -37,6 +35,58 @@ exports.list = async (req, res) => {
     res.json(docs);
   } catch (e) {
     res.status(500).json({ message: 'Failed to fetch listings' });
+  }
+};
+
+exports.listByCategoryName = async (req, res) => {
+  try {
+    const { name } = req.params;
+    if (!name) return res.status(400).json({ message: 'Category name is required' });
+
+    const category = await Category.findOne({ name: new RegExp(`^${name}$`, 'i') });
+    if (!category) return res.status(404).json({ message: 'Category not found' });
+
+    const docs = await Listing.find({ category: category._id })
+      .sort({ createdAt: -1 })
+      .populate('user')
+      .populate('category');
+    res.json(docs);
+  } catch (e) {
+    res.status(500).json({ message: 'Failed to fetch listings by category' });
+  }
+};
+
+exports.seed = async (req, res) => {
+  try {
+    const { user } = req.body;
+    if (!user) return res.status(400).json({ message: 'user is required' });
+
+    const userDoc = await User.findById(user);
+    if (!userDoc) return res.status(400).json({ message: 'Invalid user id' });
+
+    const names = ['Item', 'Time', 'Hobby', 'Tutoring'];
+    const categories = await Category.find({ name: { $in: names } });
+
+    const nameToCat = new Map(categories.map(c => [c.name.toLowerCase(), c]));
+
+    const samples = [];
+    for (const name of names) {
+      const cat = nameToCat.get(name.toLowerCase());
+      if (!cat) continue;
+      samples.push({
+        title: `${name} sample listing`,
+        description: `Sample description for ${name} category`,
+        user,
+        category: cat._id
+      });
+    }
+
+    if (samples.length === 0) return res.status(400).json({ message: 'No categories available to seed' });
+
+    const created = await Listing.insertMany(samples);
+    res.status(201).json(created);
+  } catch (e) {
+    res.status(500).json({ message: 'Failed to seed listings', error: e && e.message ? e.message : undefined });
   }
 };
 
