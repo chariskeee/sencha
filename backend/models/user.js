@@ -5,7 +5,7 @@ var mongoose = require ('./db');
 
 var UserSchema = new mongoose.Schema (
   {
-    // _id: mongoose.Schema.Types.ObjectId,
+    _id: mongoose.Schema.Types.ObjectId,
     firstname: String,
     lastname: String,
     email: {

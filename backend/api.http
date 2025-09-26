@@ -26,3 +26,45 @@ Content-Type: {{json}}
   "email": "jane+12345@example.com",
   "password": "Abcd1234!"
 }
+
+### Categories: list all
+GET {{base}}/api/categories
+
+### Categories: seed defaults (Item, Time, Hobby, Tutoring)
+POST {{base}}/api/categories/seed
+
+### Listings: create (user and category must be existing _id values)
+POST {{base}}/api/listings
+Content-Type: {{json}}
+
+{
+  "title": "Free Ukelele Lessons",
+  "description": "Offering beginner sessions on weekends.",
+  "user": "<PUT_USER_OBJECT_ID_HERE>",
+  "category": "<PUT_CATEGORY_OBJECT_ID_HERE>"
+}
+
+### Listings: list all
+GET {{base}}/api/listings
+
+### Listings: get by id
+GET {{base}}/api/listings/<PUT_LISTING_ID_HERE>
+
+### Listings: update
+PUT {{base}}/api/listings/<PUT_LISTING_ID_HERE>
+Content-Type: {{json}}
+
+{
+  "title": "Free Guitar Lessons (updated)",
+  "description": "Offering beginner sessions on weekends. Group or 1:1.",
+  "category": "<PUT_CATEGORY_OBJECT_ID_HERE>"
+}
+
+### Listings: delete
+DELETE {{base}}/api/listings/<PUT_LISTING_ID_HERE>
+
+### Users: list all
+GET {{base}}/api/users
+
+### Users: get by id
+GET {{base}}/api/users/<PUT_USER_OBJECT_ID_HERE>
