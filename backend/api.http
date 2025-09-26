@@ -1,0 +1,28 @@
+@base = http://localhost:3001
+@json = application/json
+
+# Open this file in an editor that supports HTTP requests (VS Code REST Client or JetBrains HTTP client)
+# Click "Send Request" above each request block.
+
+### Health check
+GET {{base}}/api/health
+
+### Signup (change the email before sending to avoid duplicates)
+POST {{base}}/api/auth/signup
+Content-Type: {{json}}
+
+{
+  "firstname": "Jane",
+  "lastname": "Doe",
+  "email": "jane+12345@example.com",
+  "password": "Abcd1234!"
+}
+
+### Login (use the same email you used for signup)
+POST {{base}}/api/auth/login
+Content-Type: {{json}}
+
+{
+  "email": "jane+12345@example.com",
+  "password": "Abcd1234!"
+}
