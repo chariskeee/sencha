@@ -74,6 +74,6 @@ POST {{base}}/api/listings/query
 Content-Type: application/json
 
 {
-  "query": "I want to swap guitar skills with gardening skill"
+  "query": "I want to learn coding"
 }
 

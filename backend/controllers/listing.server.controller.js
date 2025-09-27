@@ -7,11 +7,9 @@ exports.create = async (req, res) => {
   try {
     const {title, description, user, category} = req.body;
     if (!title || !description || !user || !category) {
-      return res
-        .status (400)
-        .json ({
-          message: 'title, description, user, and category are required',
-        });
+      return res.status (400).json ({
+        message: 'title, description, user, and category are required',
+      });
     }
 
     // Validate user exists
@@ -29,12 +27,10 @@ exports.create = async (req, res) => {
     const doc = await Listing.create ({title, description, user, category});
     res.status (201).json (doc);
   } catch (e) {
-    res
-      .status (500)
-      .json ({
-        message: 'Failed to create listing',
-        error: e && e.message ? e.message : undefined,
-      });
+    res.status (500).json ({
+      message: 'Failed to create listing',
+      error: e && e.message ? e.message : undefined,
+    });
   }
 };
 
@@ -107,16 +103,21 @@ exports.search = async (req, res) => {
 
     const {offer, want} = await extractSkills (query);
 
-    // Find listings that match either offering or wanting these skills
-    const docs = await Listing.find ({
-      $or: [
-        {title: new RegExp (offer, 'i')},
-        {description: new RegExp (offer, 'i')},
-        {title: new RegExp (want, 'i')},
-        {description: new RegExp (want, 'i')},
-      ],
-    }).populate ('user category');
+    const filters = [];
+    if (offer) {
+      filters.push ({title: new RegExp (offer, 'i')});
+      filters.push ({description: new RegExp (offer, 'i')});
+    }
+    if (want) {
+      filters.push ({title: new RegExp (want, 'i')});
+      filters.push ({description: new RegExp (want, 'i')});
+    }
 
+    let docs = await Listing.find (filters.length > 0 ? {$or: filters} : {})
+      .populate ('user category')
+      .sort ({createdAt: -1});
+
+    // fallback: if no matches, return all
     if (!docs || docs.length === 0) {
       docs = await Listing.find ({})
         .populate ('user category')

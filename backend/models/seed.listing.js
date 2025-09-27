@@ -16,29 +16,29 @@ async function seed() {
 
   const listings = [
     {
-      title: "Learn Guitar",
-      description: "I can teach guitar and would love to learn gardening skills.",
+      title: "Coding",
+      description: "I can teach coding!",
       user: user._id,
       category: category._id,
     },
-    {
-      title: "Gardening Lessons",
-      description: "I can help with growing vegetables in exchange for guitar lessons.",
-      user: user._id,
-      category: category._id,
-    },
-    {
-      title: "Cooking Swap",
-      description: "Happy to teach Italian cooking, looking to learn painting.",
-      user: user._id,
-      category: category._id,
-    },
-    {
-      title: "Yoga for Spanish",
-      description: "Offering yoga sessions in exchange for Spanish conversation practice.",
-      user: user._id,
-      category: category._id,
-    }
+    // {
+    //   title: "Gardening Lessons",
+    //   description: "I can help with growing vegetables in exchange for guitar lessons.",
+    //   user: user._id,
+    //   category: category._id,
+    // },
+    // {
+    //   title: "Cooking Swap",
+    //   description: "Happy to teach Italian cooking, looking to learn painting.",
+    //   user: user._id,
+    //   category: category._id,
+    // },
+    // {
+    //   title: "Yoga for Spanish",
+    //   description: "Offering yoga sessions in exchange for Spanish conversation practice.",
+    //   user: user._id,
+    //   category: category._id,
+    // }
   ];
 
   await Listing.insertMany(listings);
