@@ -35,12 +35,14 @@ sencha/
      MONGODB_URI="<your-mongodb-uri>"
      DB_NAME="sencha"
      GOOGLE_API_KEY=xxx
+     JWT_SECRET="sencha100299"
      ```
    - Example (provided):
      ```env
      MONGODB_URI="mongodb+srv://jasminehweeying_db_user:GY0vySzDM1iwoa3p@sencha.bitltkd.mongodb.net/?retryWrites=true&w=majority&appName=sencha"
      DB_NAME="sencha"
      GOOGLE_API_KEY=xxx
+     JWT_SECRET="sencha100299"
      ```
 
 ---
