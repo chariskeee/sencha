@@ -2,6 +2,7 @@
 
 This project is a full-stack web application for university students to swap items, hobbies, and services. It features a React frontend and a Node.js/Express backend with MongoDB Atlas.
 
+Demo Video: https://www.youtube.com/watch?v=NPdgJ998_9c
 ---
 
 ## Prerequisites
