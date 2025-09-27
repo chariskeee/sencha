@@ -68,3 +68,12 @@ GET {{base}}/api/users
 
 ### Users: get by id
 GET {{base}}/api/users/<PUT_USER_OBJECT_ID_HERE>
+
+### Listings: Query Ai Agent
+POST {{base}}/api/listings/query
+Content-Type: application/json
+
+{
+  "query": "I want to swap guitar skills with gardening skill"
+}
+
