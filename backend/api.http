@@ -47,9 +47,6 @@ Content-Type: {{json}}
 ### Listings: list all
 GET {{base}}/api/listings
 
-### Listings: by category name (case-insensitive)
-GET {{base}}/api/listings/by-category/Hobby
-
 ### Listings: get by id
 GET {{base}}/api/listings/<PUT_LISTING_ID_HERE>
 
@@ -65,14 +62,6 @@ Content-Type: {{json}}
 
 ### Listings: delete
 DELETE {{base}}/api/listings/<PUT_LISTING_ID_HERE>
-
-### Listings: seed sample data (provide a user id)
-POST {{base}}/api/listings/seed
-Content-Type: {{json}}
-
-{
-  "user": "68d63f94d4684162a0460743"
-}
 
 ### Users: list all
 GET {{base}}/api/users
