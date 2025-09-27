@@ -14,8 +14,8 @@ Content-Type: {{json}}
 {
   "firstname": "Jane",
   "lastname": "Doe",
-  "email": "jane+12345@example.com",
-  "password": "Abcd1234!"
+  "email": "abc@mail.com",
+  "password": "Test1234!"
 }
 
 ### Login (use the same email you used for signup)

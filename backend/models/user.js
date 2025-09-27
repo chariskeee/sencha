@@ -5,7 +5,6 @@ var mongoose = require ('./db');
 
 var UserSchema = new mongoose.Schema (
   {
-    _id: mongoose.Schema.Types.ObjectId,
     firstname: String,
     lastname: String,
     email: {
@@ -26,7 +25,6 @@ var UserSchema = new mongoose.Schema (
         message: 'Password must include uppercase, lowercase, number, and symbol.',
       },
     },
-    createdAt: Date,
   },
   {
     versionKey: false,
